@@ -1,0 +1,5 @@
+# EXAMPLE ONLY — these directives belong in nginx http{} context, not server{}.
+# Keys intentionally use only binary_remote_addr. Do not claim an authenticated-device
+# Nginx key: per-device limiting is enforced by the bridge after token validation.
+limit_req_zone $binary_remote_addr zone=glasses_by_remote_addr:10m rate=10r/m;
+limit_conn_zone $binary_remote_addr zone=glasses_connections:10m;

@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://plinko.example/founder-cockpit/contracts/founder-cockpit-command.schema.json",
+  "title": "Founder Cockpit closed command v1",
+  "description": "Internal glasses commands only. This portable contract does not invoke a Mission Control API or authorize external side effects.",
+  "type": "object",
+  "oneOf": [
+    {"$ref": "#/$defs/briefGet"},
+    {"$ref": "#/$defs/stationStatusGet"},
+    {"$ref": "#/$defs/candidateExplain"},
+    {"$ref": "#/$defs/founderNoteRecord"},
+    {"$ref": "#/$defs/station1RunRequest"},
+    {"$ref": "#/$defs/discoveryBriefRequest"},
+    {"$ref": "#/$defs/proposalPacketRequest"},
+    {"$ref": "#/$defs/onboardPacketRequest"},
+    {"$ref": "#/$defs/deliveryQaRequest"},
+    {"$ref": "#/$defs/reportRefreshRequest"},
+    {"$ref": "#/$defs/hermesEscalationRequest"}
+  ],
+  "unevaluatedProperties": false,
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{2,127}$"},
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resourceType", "resourceId"],
+      "properties": {
+        "resourceType": {"enum": ["candidate", "account", "opportunity", "proposal", "client", "delivery", "report", "escalation", "station_run"]},
+        "resourceId": {"$ref": "#/$defs/id"}
+      }
+    },
+    "commonEnvelope": {
+      "type": "object",
+      "required": ["contractVersion", "commandId", "idempotencyKey", "actorId", "actorClass", "source", "deviceId", "action", "submittedAt"],
+      "properties": {
+        "contractVersion": {"const": "1.0.0"},
+        "commandId": {"$ref": "#/$defs/id"},
+        "idempotencyKey": {"$ref": "#/$defs/id"},
+        "actorId": {"$ref": "#/$defs/id"},
+        "actorClass": {"const": "internal_founder"},
+        "source": {"const": "glasses"},
+        "deviceId": {"$ref": "#/$defs/id"},
+        "action": {"enum": ["brief.get", "station.status.get", "candidate.explain", "founder_note.record", "station1.run.request", "discovery_brief.request", "proposal_packet.request", "onboard_packet.request", "delivery_qa.request", "report.refresh.request", "hermes_escalation.request"]},
+        "submittedAt": {"type": "string", "format": "date-time"}
+      }
+    },
+    "briefGet": {
+      "allOf": [
+        {"$ref": "#/$defs/commonEnvelope"},
+        {"type": "object", "properties": {"action": {"const": "brief.get"}}}
+      ]
+    },
+    "stationStatusGet": {
+      "allOf": [
+        {"$ref": "#/$defs/commonEnvelope"},
+        {"type": "object", "required": ["station"], "properties": {"action": {"const": "station.status.get"}, "station": {"enum": ["station1", "discovery", "proposal", "onboard", "delivery", "report", "hermes"]}}}
+      ]
+    },
+    "candidateExplain": {
+      "allOf": [
+        {"$ref": "#/$defs/commonEnvelope"},
+        {"type": "object", "required": ["target"], "properties": {"action": {"const": "candidate.explain"}, "target": {"allOf": [{"$ref": "#/$defs/target"}, {"properties": {"resourceType": {"const": "candidate"}}}]}}}
+      ]
+    },
+    "founderNoteRecord": {
+      "allOf": [
+        {"$ref": "#/$defs/commonEnvelope"},
+        {"type": "object", "required": ["target", "founderNote"], "properties": {"action": {"const": "founder_note.record"}, "target": {"$ref": "#/$defs/target"}, "founderNote": {"$ref": "founder-note.schema.json"}}}
+      ]
+    },
+    "station1RunRequest": {
+      "allOf": [
+        {"$ref": "#/$defs/commonEnvelope"},
+        {"type": "object", "required": ["station", "target", "stationRequest"], "properties": {"action": {"const": "station1.run.request"}, "station": {"const": "station1"}, "target": {"allOf": [{"$ref": "#/$defs/target"}, {"properties": {"resourceType": {"const": "station_run"}}}]}, "stationRequest": {"$ref": "station-request.schema.json"}}}
+      ]
+    },
+    "discoveryBriefRequest": {"$ref": "#/$defs/discoveryBriefRequestVariant"},
+    "discoveryBriefRequestVariant": {
+      "allOf": [
+        {"$ref": "#/$defs/commonEnvelope"},
+        {"type": "object", "required": ["station", "target", "stationRequest"], "properties": {"action": {"const": "discovery_brief.request"}, "station": {"const": "discovery"}, "target": {"allOf": [{"$ref": "#/$defs/target"}, {"properties": {"resourceType": {"const": "opportunity"}}}]}, "stationRequest": {"$ref": "station-request.schema.json"}}}
+      ]
+    },
+    "proposalPacketRequest": {
+      "allOf": [
+        {"$ref": "#/$defs/commonEnvelope"},
+        {"type": "object", "required": ["station", "target", "stationRequest"], "properties": {"action": {"const": "proposal_packet.request"}, "station": {"const": "proposal"}, "target": {"allOf": [{"$ref": "#/$defs/target"}, {"properties": {"resourceType": {"const": "proposal"}}}]}, "stationRequest": {"$ref": "station-request.schema.json"}}}
+      ]
+    },
+    "onboardPacketRequest": {
+      "allOf": [
+        {"$ref": "#/$defs/commonEnvelope"},
+        {"type": "object", "required": ["station", "target", "stationRequest"], "properties": {"action": {"const": "onboard_packet.request"}, "station": {"const": "onboard"}, "target": {"allOf": [{"$ref": "#/$defs/target"}, {"properties": {"resourceType": {"const": "client"}}}]}, "stationRequest": {"$ref": "station-request.schema.json"}}}
+      ]
+    },
+    "deliveryQaRequest": {
+      "allOf": [
+        {"$ref": "#/$defs/commonEnvelope"},
+        {"type": "object", "required": ["station", "target", "stationRequest"], "properties": {"action": {"const": "delivery_qa.request"}, "station": {"const": "delivery"}, "target": {"allOf": [{"$ref": "#/$defs/target"}, {"properties": {"resourceType": {"const": "delivery"}}}]}, "stationRequest": {"$ref": "station-request.schema.json"}}}
+      ]
+    },
+    "reportRefreshRequest": {
+      "allOf": [
+        {"$ref": "#/$defs/commonEnvelope"},
+        {"type": "object", "required": ["station", "target", "stationRequest"], "properties": {"action": {"const": "report.refresh.request"}, "station": {"const": "report"}, "target": {"allOf": [{"$ref": "#/$defs/target"}, {"properties": {"resourceType": {"const": "report"}}}]}, "stationRequest": {"$ref": "station-request.schema.json"}}}
+      ]
+    },
+    "hermesEscalationRequest": {
+      "allOf": [
+        {"$ref": "#/$defs/commonEnvelope"},
+        {"type": "object", "required": ["station", "target", "stationRequest"], "properties": {"action": {"const": "hermes_escalation.request"}, "station": {"const": "hermes"}, "target": {"allOf": [{"$ref": "#/$defs/target"}, {"properties": {"resourceType": {"const": "escalation"}}}]}, "stationRequest": {"$ref": "station-request.schema.json"}}}
+      ]
+    }
+  }
+}

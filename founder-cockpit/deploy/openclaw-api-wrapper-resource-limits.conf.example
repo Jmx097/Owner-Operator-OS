@@ -1,0 +1,7 @@
+# EXAMPLE ONLY systemd drop-in for the existing openclaw-api-wrapper unit.
+# Do not copy into /etc or apply without the launch-checklist approval gate.
+# This file intentionally contains no environment, credentials, paths, or commands.
+[Service]
+MemoryHigh=256M
+MemoryMax=384M
+TasksMax=32

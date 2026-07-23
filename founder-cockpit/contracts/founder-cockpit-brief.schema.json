@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://plinko.example/founder-cockpit/contracts/founder-cockpit-brief.schema.json",
+  "title": "Founder Cockpit compact brief v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["asOf", "topFounderActions", "stationHealth"],
+  "properties": {
+    "asOf": {"type": "string", "format": "date-time"},
+    "topFounderActions": {
+      "type": "array", "maxItems": 3,
+      "items": {"type": "object", "additionalProperties": false, "required": ["rank", "id", "title", "state", "summary"], "properties": {
+        "rank": {"type": "integer", "minimum": 1, "maximum": 3},
+        "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{2,127}$"},
+        "title": {"type": "string", "minLength": 1, "maxLength": 200},
+        "state": {"enum": ["unknown", "stale", "pending", "blocked", "pending_review"]},
+        "summary": {"type": "string", "minLength": 1, "maxLength": 400}
+      }}
+    },
+    "stationHealth": {
+      "type": "array", "minItems": 5, "maxItems": 5,
+      "items": {"type": "object", "additionalProperties": false, "required": ["station", "name", "state", "summary"], "properties": {
+        "station": {"enum": ["station-1-find", "station-2-propose", "station-3-onboard", "station-4-deliver", "station-5-report"]},
+        "name": {"type": "string", "minLength": 1, "maxLength": 80},
+        "state": {"enum": ["fresh", "stale", "unknown"]},
+        "summary": {"type": "string", "minLength": 1, "maxLength": 400}
+      }}
+    }
+  }
+}

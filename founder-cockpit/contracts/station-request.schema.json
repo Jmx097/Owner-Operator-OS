@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://plinko.example/founder-cockpit/contracts/station-request.schema.json",
+  "title": "Founder Cockpit station request v1",
+  "description": "A bounded request record, not execution authority. Inputs are data-only, typed, and never executable instructions.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["requestId", "requestedAt"],
+  "properties": {
+    "requestId": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{2,127}$"},
+    "requestedAt": {"type": "string", "format": "date-time"},
+    "reason": {"type": "string", "minLength": 1, "maxLength": 1000},
+    "inputs": {"oneOf": [
+      {"$ref": "#/$defs/discoveryInputs"}, {"$ref": "#/$defs/proposalInputs"},
+      {"$ref": "#/$defs/onboardInputs"}, {"$ref": "#/$defs/deliveryInputs"},
+      {"$ref": "#/$defs/reportInputs"}, {"$ref": "#/$defs/station1Inputs"},
+      {"$ref": "#/$defs/emptyInputs"}
+    ]}
+  },
+  "$defs": {
+    "text": {"type": "string", "minLength": 1, "maxLength": 4000},
+    "clientName": {"type": "string", "minLength": 1, "maxLength": 200},
+    "discoveryInputs": {"type": "object", "additionalProperties": false, "required": ["opportunity_context"], "properties": {"opportunity_context": {"$ref": "#/$defs/text"}}},
+    "proposalInputs": {"type": "object", "additionalProperties": false, "required": ["transcript", "founder_notes", "offer_framing", "client_name"], "properties": {"transcript": {"$ref": "#/$defs/text"}, "founder_notes": {"$ref": "#/$defs/text"}, "offer_framing": {"$ref": "#/$defs/text"}, "client_name": {"$ref": "#/$defs/clientName"}}},
+    "onboardInputs": {"type": "object", "additionalProperties": false, "required": ["station2_context", "founder_notes", "client_name"], "properties": {"station2_context": {"$ref": "#/$defs/text"}, "founder_notes": {"$ref": "#/$defs/text"}, "client_name": {"$ref": "#/$defs/clientName"}}},
+    "deliveryInputs": {"type": "object", "additionalProperties": false, "required": ["delivery_input", "strategic_context", "client_name"], "properties": {"delivery_input": {"$ref": "#/$defs/text"}, "strategic_context": {"$ref": "#/$defs/text"}, "client_name": {"$ref": "#/$defs/clientName"}}},
+    "reportInputs": {"type": "object", "additionalProperties": false, "required": ["station2_context", "station3_context", "station4_context"], "properties": {"station2_context": {"$ref": "#/$defs/text"}, "station3_context": {"$ref": "#/$defs/text"}, "station4_context": {"$ref": "#/$defs/text"}}},
+    "evidenceRow": {"type": "object", "additionalProperties": false, "required": ["source", "locality_bucket", "technical_sale_score", "operational_drag_score", "data_confidence_score", "priority_score", "source_url"], "properties": {"source": {"const": "free_site_seed"}, "locality_bucket": {"enum": ["sf_primary", "bay_area_secondary"]}, "technical_sale_score": {"type": "integer", "minimum": 0, "maximum": 100}, "operational_drag_score": {"type": "integer", "minimum": 0, "maximum": 100}, "data_confidence_score": {"type": "integer", "minimum": 0, "maximum": 100}, "priority_score": {"type": "integer", "minimum": 0, "maximum": 100}, "source_url": {"type": "string", "format": "uri", "minLength": 1, "maxLength": 2000}}},
+    "station1Inputs": {"type": "object", "additionalProperties": false, "required": ["bounded", "evidence_count", "evidence_rows"], "properties": {"bounded": {"const": true}, "evidence_count": {"type": "integer", "minimum": 1, "maximum": 50}, "evidence_rows": {"type": "array", "minItems": 1, "maxItems": 50, "items": {"$ref": "#/$defs/evidenceRow"}}}},
+    "emptyInputs": {"type": "object", "additionalProperties": false, "maxProperties": 0}
+  }
+}

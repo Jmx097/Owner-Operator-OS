@@ -1,0 +1,7 @@
+# EXAMPLE ONLY systemd drop-in for the existing openclaw-bridge unit.
+# Do not copy into /etc or apply without the launch-checklist approval gate.
+# This file intentionally contains no environment, credentials, paths, or commands.
+[Service]
+MemoryHigh=192M
+MemoryMax=256M
+TasksMax=64

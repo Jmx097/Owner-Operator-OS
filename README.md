@@ -10,7 +10,7 @@ Owner-Operator OS turns ambiguous operating work into a reviewable lifecycle:
 
 It is designed for AI-assisted pipeline research, decision briefs, proposal preparation, operational handoffs, delivery quality checks, and reporting. The central product decision is deliberate: agents may prepare bounded work, but authority for external action remains explicit, attributable, and reviewable.
 
-> **Portfolio status:** This public repository currently contains the architecture and operating-model documentation for the project. Runtime source, deployment configuration, customer data, credentials, and private operational artifacts are intentionally excluded.
+> **Portfolio status:** This repository includes the runnable, test-covered Python Founder Cockpit reference implementation under [`founder-cockpit/`](founder-cockpit/). Customer data, credentials, live deployment configuration, and private operational artifacts are intentionally excluded.
 
 ## Why it exists
 
@@ -47,7 +47,7 @@ The project is designed to demonstrate practical applied-AI engineering rather t
 - **Hermes-assisted interaction** with fixed invocation arguments, size-limited input/output, concurrency limits, and timeout handling for a wearable interface.
 - **Resource-conscious observability** through a lightweight live station visualizer and operational health views.
 
-For the detailed design, see [docs/architecture.md](docs/architecture.md). For documentation scope and verification notes, see [docs/README.md](docs/README.md).
+For the detailed design, see [docs/architecture.md](docs/architecture.md). The runnable Python reference implementation, contracts, deployment-safe examples, and tests are in [founder-cockpit/](founder-cockpit/).
 
 ## Deliberate non-goals
 
@@ -66,11 +66,18 @@ The operating model is compatible with a production stack that includes:
 - React / Next.js or lightweight web surfaces for review and monitoring
 - GitHub-based review, testing, and deployment workflows
 
-The public documentation intentionally distinguishes this target architecture from any component that is not published here.
+The public repository distinguishes target architecture from what is included today: the Founder Cockpit is included as runnable Python reference code; broader product integrations remain documented design directions.
 
 ## Verification
 
-The private implementation has automated coverage for the Founder Cockpit and Mission Control contract layers, including authentication, identity binding, input validation, idempotency, queue integrity, artifact hashing, and resource-budget behavior. Public documentation in this repository is kept free of secrets, customer data, and deployment-specific configuration.
+The included Founder Cockpit has automated coverage for authentication, identity binding, input validation, idempotency, queue integrity, artifact hashing, deployment-safe configuration, and resource behavior. Run it with:
+
+```sh
+python3 -m pip install -r founder-cockpit/requirements.txt
+python3 -m unittest discover -s founder-cockpit/tests -v
+```
+
+The public repository is kept free of secrets, customer data, and live deployment-specific configuration.
 
 ## License
 

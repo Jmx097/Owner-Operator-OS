@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://plinko.example/founder-cockpit/contracts/founder-cockpit-response.schema.json",
+  "title": "Founder Cockpit response v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contractVersion", "commandId", "status", "hudText"],
+  "properties": {
+    "contractVersion": {"const": "1.0.0"},
+    "commandId": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{2,127}$"},
+    "status": {"enum": ["accepted", "queued", "complete", "rejected", "unavailable"]},
+    "hudText": {"type": "string", "minLength": 1, "maxLength": 400},
+    "reviewUrl": {"type": "string", "format": "uri", "maxLength": 2048, "description": "HTTPS only; credentials and fragments are rejected by the validation helper. A response with reviewUrl requires a non-empty runtime hostname allowlist and an exact hostname match."},
+    "jobId": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{2,127}$"},
+    "freshnessAt": {"type": "string", "format": "date-time"},
+    "riskClass": {"enum": ["low", "medium", "high", "critical"]}
+  }
+}

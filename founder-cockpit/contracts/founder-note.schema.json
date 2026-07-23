@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://plinko.example/founder-cockpit/contracts/founder-note.schema.json",
+  "title": "Founder Cockpit founder note v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["noteId", "recordedAt", "text"],
+  "properties": {
+    "noteId": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{2,127}$"},
+    "recordedAt": {"type": "string", "format": "date-time"},
+    "text": {"type": "string", "minLength": 1, "maxLength": 2000}
+  }
+}

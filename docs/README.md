@@ -1,6 +1,6 @@
 # Documentation
 
-This directory documents the public architecture and product boundaries of Owner-Operator OS.
+This directory documents the public architecture and product boundaries of Owner-Operator OS. The runnable Founder Cockpit reference implementation lives in [`../founder-cockpit/`](../founder-cockpit/).
 
 ## Contents
 
@@ -8,12 +8,12 @@ This directory documents the public architecture and product boundaries of Owner
 
 ## What is public
 
-This repository intentionally publishes the project framing, system design, and governance model suitable for a portfolio review. It does not include:
+This repository publishes the project framing, system design, governance model, and a runnable Python Founder Cockpit reference implementation suitable for a portfolio review. It does not include:
 
 - credentials, tokens, or customer data
 - live service configuration, network addresses, or infrastructure state
 - private prompts, client deliverables, or operational evidence
-- deployment artifacts that could be mistaken for production authority
+- live deployment artifacts that could be mistaken for production authority
 
 ## How to evaluate the project
 

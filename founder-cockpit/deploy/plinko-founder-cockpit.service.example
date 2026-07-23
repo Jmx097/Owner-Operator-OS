@@ -1,0 +1,38 @@
+# EXAMPLE ONLY — do not place in /etc/systemd/system or activate without the
+# approval gate in docs/launch-checklist.md. Replace every <...> value during
+# an approved deployment; none are production paths or identities.
+[Unit]
+Description=Plinko Founder Cockpit G2 (example, local-only)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=<FOUNDER_COCKPIT_USER>
+Group=<FOUNDER_COCKPIT_GROUP>
+WorkingDirectory=<FOUNDER_COCKPIT_WORKDIR>
+EnvironmentFile=<FOUNDER_COCKPIT_ENV_FILE>
+ExecStart=<FOUNDER_COCKPIT_PYTHON> -m src.server --host 127.0.0.1 --port 4320
+Restart=on-failure
+RestartSec=5s
+MemoryHigh=192M
+MemoryMax=256M
+TasksMax=64
+NoNewPrivileges=true
+PrivateTmp=true
+# StateDirectory is created by systemd only during an approved activation; its
+# explicit mode and UMask prevent SQLite, WAL, and state artifacts relying on umask.
+UMask=0077
+StateDirectory=<FOUNDER_COCKPIT_STATE_DIRECTORY_NAME>
+StateDirectoryMode=0700
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+ReadWritePaths=<FOUNDER_COCKPIT_STATE_DIR>
+
+[Install]
+WantedBy=multi-user.target
